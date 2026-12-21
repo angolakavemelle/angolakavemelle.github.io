@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Angol a kávé mellé – Mellé egy keksz (letölthető gyakorlólapok)</title>
-<meta name="description" content="Ingyenes PDF gyakorlólapok az Angol a kávé mellé YouTube-csatorna leckéihez. Angol teljesen kezdőknek, magyarul.">
+<title>Angol a kávé mellé – angol nulláról, magyarul</title>
+<meta name="description" content="Az Angol a kávé mellé YouTube-csatorna oldala: leckék, letölthető PDF gyakorlólapok, rövid videók, hallásértés és szókincs. Angol teljesen kezdőknek, magyarul.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,26 +14,56 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--hab);color:var(--espresso);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
   a{color:inherit}
-  header{background:var(--zold);color:var(--hab);padding:56px 20px 64px;text-align:center}
-  .logo{width:96px;height:96px;display:block;margin:0 auto 18px}
+  header{background:var(--zold);color:var(--hab);padding:44px 20px 40px;text-align:center}
+  .logo{width:80px;height:80px;display:block;margin:0 auto 14px}
   h1{font:700 clamp(2rem,6vw,3.2rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em}
-  .szlogen{font:italic 400 1.2rem Fraunces,Georgia,serif;margin-top:10px;opacity:.9}
-  main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
-  .bevezeto{font-size:1.05rem;margin-bottom:40px}
-  h2{font:700 1.6rem Fraunces,Georgia,serif;border-bottom:3px double var(--espresso);padding-bottom:8px;margin-bottom:4px}
+  h1 a{text-decoration:none}
+  .szlogen{font:italic 400 1.2rem Fraunces,Georgia,serif;margin-top:8px;opacity:.9}
+
+  /* Menüsor */
+  nav{position:sticky;top:0;z-index:5;background:var(--espresso);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+  nav ul{list-style:none;display:flex;justify-content:center;gap:2px;max-width:960px;margin:0 auto;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+  nav ul::-webkit-scrollbar{display:none}
+  nav ul{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  @media (min-width:761px){nav ul{-webkit-mask-image:none;mask-image:none}}
+  nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--hab);opacity:.78;padding:15px 14px 12px;border-bottom:3px solid transparent;font-weight:600;font-size:.98rem}
+  nav a:hover{opacity:1}
+  nav a[aria-current="page"]{opacity:1;border-bottom-color:var(--krem)}
+  @media (max-width:760px){nav ul{justify-content:flex-start}}
+
+  main{max-width:760px;margin:0 auto;padding:44px 20px 56px}
+  .js .ful{display:none}
+  .js .ful.aktiv{display:block}
+  .ful + .ful{margin-top:64px}
+  .js .ful + .ful{margin-top:0}
+  .bevezeto{font-size:1.05rem;margin-bottom:32px}
+  h2{font:700 1.7rem Fraunces,Georgia,serif;border-bottom:3px double var(--espresso);padding-bottom:8px;margin-bottom:4px}
   h2 small{font:400 .95rem "Bricolage Grotesque",sans-serif;color:var(--krem);margin-left:8px}
+  .alcim{margin:10px 0 8px}
+
+  /* Kezdőlap: itallap */
+  .itallap-menu{list-style:none;margin-top:8px}
+  .itallap-menu li{border-bottom:1px solid rgba(43,26,18,.18)}
+  .itallap-menu a{display:flex;align-items:baseline;gap:10px;padding:18px 0;text-decoration:none}
+  .itallap-menu a:hover .nev{color:var(--zold)}
+  .itallap-menu .nev{font:700 1.25rem Fraunces,Georgia,serif;white-space:nowrap}
+  .itallap-menu .mi{font-size:.95rem;opacity:.8}
+  .itallap-menu .ar{white-space:nowrap;font-weight:600;color:var(--zold)}
+  .itallap-menu .ar.hamar{color:var(--krem);font-weight:400;font-style:italic}
+
   .kereso{margin:18px 0 6px}
   .kereso label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
   .kereso input{width:100%;font:inherit;padding:10px 2px;background:transparent;border:0;border-bottom:2px solid var(--espresso);color:var(--espresso);outline:none}
   .kereso input:focus{border-color:var(--zold)}
-  #nincs-talalat{margin-top:14px;font-style:italic}
-  /* Itallap-stílusú lista */
+  .nincs-talalat{margin-top:14px;font-style:italic}
+
   ol.itallap{list-style:none}
   .tetel{padding:22px 0;border-bottom:1px solid rgba(43,26,18,.18)}
   .sor{display:flex;align-items:baseline;gap:10px}
   .video{margin-top:14px}
   .video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--espresso)}
-  .nincs{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:var(--hab);font:italic 1.1rem Fraunces,Georgia,serif;opacity:.85}
+  .video.allo iframe,.video.allo .nincs{aspect-ratio:9/16;max-width:320px}
+  .nincs{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--espresso);color:var(--hab);font:italic 1.1rem Fraunces,Georgia,serif;opacity:.85;text-align:center;padding:0 16px}
   .szam{font:700 1.1rem Fraunces,Georgia,serif;color:var(--krem);min-width:5.5em}
   .cim{font-weight:600}
   .cim span{display:block;font-weight:400;font-size:.92rem;opacity:.75}
@@ -41,78 +71,157 @@
   .letoltes{white-space:nowrap;font-weight:600;text-decoration:none;color:var(--zold);border-bottom:2px solid var(--zold)}
   .letoltes:hover{color:var(--krem);border-color:var(--krem)}
   .hamarosan{white-space:nowrap;font-style:italic;opacity:.55}
-  .tipp{margin-top:40px;padding-left:16px;border-left:4px solid var(--krem);font-size:.95rem}
+  .uresfal{margin-top:22px;padding:34px 22px;border:2px dashed rgba(43,26,18,.3);text-align:center}
+  .uresfal strong{display:block;font:700 1.5rem Fraunces,Georgia,serif;margin-bottom:6px}
+  .tipp{margin-top:36px;padding-left:16px;border-left:4px solid var(--krem);font-size:.95rem}
   footer{text-align:center;padding:28px 20px 40px;font-size:.9rem;opacity:.7}
-  @media (max-width:520px){.sor{flex-wrap:wrap}.pontok{display:none}.szam{min-width:auto}.letoltes,.hamarosan{width:100%;margin-top:6px}}
+  @media (max-width:520px){
+    .sor,.itallap-menu a{flex-wrap:wrap}
+    .pontok{display:none}
+    .szam{min-width:auto}
+    .letoltes,.hamarosan{width:100%;margin-top:6px}
+    .itallap-menu .nev,.itallap-menu .mi{width:100%}
+    .itallap-menu a{gap:2px}
+  }
 </style>
+<script>document.documentElement.className='js';</script>
 </head>
 <body>
 <header>
   <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F4EADB"/><circle cx="32" cy="32" r="22" fill="#2B1A12"/><circle cx="32" cy="32" r="17" fill="#8A5530"/><text x="32" y="41" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="26" font-style="italic" fill="#F4EADB">a</text></svg>
-  <h1>Angol a kávé mellé</h1>
+  <h1><a href="#kezdolap">Angol a kávé mellé</a></h1>
   <p class="szlogen">Mire kihűl a kávé, megtanulsz valamit.</p>
 </header>
 
+<nav aria-label="Fő menü">
+  <ul>
+    <li><a href="#kezdolap">Kezdőlap</a></li>
+    <li><a href="#hosszu-kave">Hosszú kávé</a></li>
+    <li><a href="#espresso">Espresso</a></li>
+    <li><a href="#cappuccino">Cappuccino</a></li>
+    <li><a href="#latte">Latte</a></li>
+  </ul>
+</nav>
+
 <main>
-  <p class="bevezeto">Itt találod a <strong>Mellé egy keksz</strong> gyakorlólapokat: minden csészéhez (leckéhez) egy rövid, kinyomtatható PDF a szavakkal és feladatokkal, mellette a lecke videója. Ingyenes, regisztráció nélkül letölthető.</p>
 
-  <h2>Mellé egy keksz <small>PDF gyakorlólapok</small></h2>
-  <div class="kereso">
-    <label for="kereso">Keresés a csészék között</label>
-    <input id="kereso" type="search" placeholder="pl. köszönés, thank you, számok…" autocomplete="off">
-    <p id="nincs-talalat" hidden>Nincs ilyen csésze. Próbálj másik szót!</p>
-  </div>
-  <ol class="itallap">
-    <!-- ÚJ CSÉSZE HOZZÁADÁSA: másold le az alábbi <li>…</li> blokkot, írd át a számot,
-         a címet, a PDF fájlnevét, a data-szavak="" részbe a keresőszavakat, a data-video="" részbe a YouTube-videó azonosítóját.
-         A PDF-et tedd a "pdf" mappába. -->
-    <li class="tetel" data-video="" data-szavak="hello hi thank you good morning good night my name is I'm nice to meet you th hang">
-      <div class="sor">
-        <span class="szam">1. csésze</span>
-        <span class="cim">Köszönés és bemutatkozás<span>Hello, Thank you, I'm… és a TH hang</span></span>
-        <span class="pontok"></span>
-        <a class="letoltes" href="pdf/1-csesze_Melle-egy-keksz.pdf" download>PDF letöltése</a>
-      </div>
-      <div class="video"></div>
-    </li>
-    <li class="tetel" data-video="">
-      <div class="sor">
-        <span class="szam">2. csésze</span>
-        <span class="cim">Hamarosan<span>A következő lecke</span></span>
-        <span class="pontok"></span>
-        <span class="hamarosan">készül…</span>
-      </div>
-    </li>
-  </ol>
-  <script>
-    // A data-video-ba írt YouTube-azonosítóból (vagy teljes linkből) beágyazott videó lesz.
-    document.querySelectorAll('.tetel').forEach(function(li){
-      var box=li.querySelector('.video'); if(!box) return;
-      var v=(li.dataset.video||'').trim();
-      var m=v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); if(m) v=m[1];
-      if(/^[\w-]{11}$/.test(v)){
-        box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v+'" title="Videó" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-      } else {
-        box.innerHTML='<p class="nincs">A videó hamarosan itt lesz.</p>';
-      }
-    });
-    // Kereső: cím, alcím és data-szavak alapján szűr (kis/nagybetű és ékezet nem számít).
-    function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-    var inp=document.getElementById('kereso'), nincs=document.getElementById('nincs-talalat');
-    inp.addEventListener('input',function(){
-      var q=norm(inp.value.trim()), db=0;
-      document.querySelectorAll('.tetel').forEach(function(li){
-        var szoveg=norm(li.querySelector('.sor').textContent+' '+(li.dataset.szavak||''));
-        var ok=q.split(/\s+/).every(function(w){return szoveg.indexOf(w)>-1;});
-        li.hidden=!ok; if(ok) db++;
-      });
-      nincs.hidden=db>0;
-    });
-  </script>
+  <!-- ===================== KEZDŐLAP ===================== -->
+  <section class="ful" id="ful-kezdolap" aria-labelledby="h-kezdolap">
+    <h2 id="h-kezdolap">Itallap</h2>
+    <p class="alcim bevezeto">Angol teljesen kezdőknek, magyarul. Válassz, mihez van kedved: minden sorozat egy-egy kávé, a menüben fent mindegyiknek külön fület találsz.</p>
+    <ul class="itallap-menu">
+      <li><a href="#hosszu-kave"><span class="nev">Hosszú kávé</span><span class="mi">a leckék, mellé egy keksz (PDF)</span><span class="pontok"></span><span class="ar" data-szamol="lista-leckek" data-egyseg="lecke">1 lecke</span></a></li>
+      <li><a href="#espresso"><span class="nev">Espresso</span><span class="mi">egyperces rövid videók</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
+      <li><a href="#cappuccino"><span class="nev">Cappuccino</span><span class="mi">hallásértés kis történetekkel</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
+      <li><a href="#latte"><span class="nev">Latte</span><span class="mi">szókincs témánként, képekkel</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
+    </ul>
+    <p class="tipp">Tipp: nézd meg a leckét, főzz egy kávét, és mire kihűl, töltsd ki a hozzá tartozó lapot.</p>
+  </section>
 
-  <p class="tipp">Tipp: nézd meg a videót, főzz egy kávét, és mire kihűl, töltsd ki a lapot. Az új leckéket a YouTube-csatornán találod.</p>
+  <!-- ===================== HOSSZÚ KÁVÉ (leckék) ===================== -->
+  <section class="ful" id="ful-hosszu-kave" aria-labelledby="h-hosszu">
+    <h2 id="h-hosszu">Hosszú kávé <small>a leckék</small></h2>
+    <p class="alcim">A fő leckék, sorban egymás után. Minden csésze mellé jár egy keksz is: rövid, kinyomtatható PDF gyakorlólap a szavakkal és feladatokkal, ingyen, regisztráció nélkül.</p>
+    <div class="kereso">
+      <label for="kereso-leckek">Keresés a leckék között</label>
+      <input id="kereso-leckek" type="search" data-lista="lista-leckek" placeholder="pl. köszönés, thank you, számok…" autocomplete="off">
+      <p class="nincs-talalat" hidden>Nincs ilyen lecke. Próbálj másik szót!</p>
+    </div>
+    <ol class="itallap" id="lista-leckek">
+      <!-- ÚJ LECKE: másold le az alábbi <li>…</li> blokkot (szám, cím, PDF, data-szavak, data-video). -->
+      <li class="tetel" data-video="" data-szavak="hello hi thank you good morning good night my name is I'm nice to meet you th hang köszönés bemutatkozás">
+        <div class="sor">
+          <span class="szam">1. csésze</span>
+          <span class="cim">Köszönés és bemutatkozás<span>Hello, Thank you, I'm… és a TH hang</span></span>
+          <span class="pontok"></span>
+          <a class="letoltes" href="pdf/1-csesze_Melle-egy-keksz.pdf" download>Mellé egy keksz (PDF)</a>
+        </div>
+        <div class="video"></div>
+      </li>
+      <li class="tetel hamar">
+        <div class="sor">
+          <span class="szam">2. csésze</span>
+          <span class="cim">Hamarosan<span>A következő lecke</span></span>
+          <span class="pontok"></span>
+          <span class="hamarosan">készül…</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== ESPRESSO (Shorts) ===================== -->
+  <section class="ful" id="ful-espresso" aria-labelledby="h-espresso">
+    <h2 id="h-espresso">Espresso <small>rövid videók</small></h2>
+    <p class="alcim">Egy kis adag angol egy percben: egy szó, egy hang vagy egy gyakori hiba, gyorsan és tömören.</p>
+    <!-- Megjelenéskor az .uresfal helyére: <ol class="itallap"> + <li class="tetel" data-video="ID"> … <div class="video allo"></div></li> -->
+    <div class="uresfal"><strong>Hamarosan</strong>Az első Espresso videók a csatorna indulásával érkeznek.</div>
+  </section>
+
+  <!-- ===================== CAPPUCCINO (hallásértés) ===================== -->
+  <section class="ful" id="ful-cappuccino" aria-labelledby="h-cappuccino">
+    <h2 id="h-cappuccino">Cappuccino <small>hallásértés</small></h2>
+    <p class="alcim">Rövid, hétköznapi történetek és párbeszédek a már tanult szavakkal. Hallgasd meg, és nézd meg, mennyit értesz belőle.</p>
+    <div class="uresfal"><strong>Hamarosan</strong>Az első Cappuccino itt lesz, amint megjelenik.</div>
+  </section>
+
+  <!-- ===================== LATTE (szókincs) ===================== -->
+  <section class="ful" id="ful-latte" aria-labelledby="h-latte">
+    <h2 id="h-latte">Latte <small>szókincs</small></h2>
+    <p class="alcim">Témánként néhány hasznos szó képekkel, kiejtéssel és mondatokkal: mondd utána, aztán egy kis kvíz.</p>
+    <div class="uresfal"><strong>Hamarosan</strong>Az első Latte itt lesz, amint megjelenik.</div>
+  </section>
+
 </main>
 
 <footer>Angol a kávé mellé · angol nulláról, magyarul</footer>
+
+<script>
+  // Fülek: a cím végén lévő #azonosító dönti el, melyik fül látszik.
+  var fulek=[].slice.call(document.querySelectorAll('.ful'));
+  var menu=[].slice.call(document.querySelectorAll('nav a'));
+  function mutat(){
+    var id=location.hash.slice(1);
+    if(!fulek.some(function(f){return f.id==='ful-'+id;})) id='kezdolap';
+    fulek.forEach(function(f){f.classList.toggle('aktiv',f.id==='ful-'+id);});
+    menu.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');var ul=a.closest('ul');ul.scrollLeft=a.offsetLeft-(ul.clientWidth-a.offsetWidth)/2;}
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',mutat); mutat();
+
+  // Kezdőlap: a darabszámokat magától számolja (a „Hamarosan” sorok nem számítanak).
+  document.querySelectorAll('[data-szamol]').forEach(function(el){
+    el.textContent=document.querySelectorAll('#'+el.dataset.szamol+' .tetel:not(.hamar)').length+' '+el.dataset.egyseg;
+  });
+
+  // A data-video-ba írt YouTube-azonosítóból (vagy teljes linkből) beágyazott videó lesz.
+  document.querySelectorAll('.tetel').forEach(function(li){
+    var box=li.querySelector('.video'); if(!box) return;
+    var v=(li.dataset.video||'').trim();
+    var m=v.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); if(m) v=m[1];
+    if(/^[\w-]{11}$/.test(v)){
+      box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v+'" title="Videó" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    } else {
+      box.innerHTML='<p class="nincs">A videó hamarosan itt lesz.</p>';
+    }
+  });
+
+  // Keresők: cím, alcím és data-szavak alapján szűrnek (kis/nagybetű és ékezet nem számít).
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  document.querySelectorAll('.kereso input').forEach(function(inp){
+    var lista=document.getElementById(inp.dataset.lista), nincs=inp.parentNode.querySelector('.nincs-talalat');
+    inp.addEventListener('input',function(){
+      var q=norm(inp.value.trim()), db=0;
+      lista.querySelectorAll('.tetel').forEach(function(li){
+        var szoveg=norm(li.querySelector('.sor').textContent+' '+(li.dataset.szavak||''));
+        var ok=q.split(/\s+/).every(function(w){return szoveg.indexOf(w)>-1;});
+        li.hidden=!ok; if(ok && !li.classList.contains('hamar')) db++;
+      });
+      nincs.hidden=db>0 || !q;
+    });
+  });
+</script>
 </body>
 </html>
