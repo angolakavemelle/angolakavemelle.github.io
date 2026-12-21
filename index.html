@@ -97,7 +97,6 @@
   <ul>
     <li><a href="#kezdolap">Kezdőlap</a></li>
     <li><a href="#hosszu-kave">Hosszú kávé</a></li>
-    <li><a href="#melle-egy-keksz">Mellé egy keksz</a></li>
     <li><a href="#espresso">Espresso</a></li>
     <li><a href="#cappuccino">Cappuccino</a></li>
     <li><a href="#latte">Latte</a></li>
@@ -111,8 +110,7 @@
     <h2 id="h-kezdolap">Itallap</h2>
     <p class="alcim bevezeto">Angol teljesen kezdőknek, magyarul. Válassz, mihez van kedved: minden sorozat egy-egy kávé, a menüben fent mindegyiknek külön fület találsz.</p>
     <ul class="itallap-menu">
-      <li><a href="#hosszu-kave"><span class="nev">Hosszú kávé</span><span class="mi">a leckék videói</span><span class="pontok"></span><span class="ar" data-szamol="lista-leckek" data-egyseg="lecke">1 lecke</span></a></li>
-      <li><a href="#melle-egy-keksz"><span class="nev">Mellé egy keksz</span><span class="mi">kinyomtatható PDF gyakorlólapok</span><span class="pontok"></span><span class="ar" data-szamol="lista-keksz" data-egyseg="lap">1 lap</span></a></li>
+      <li><a href="#hosszu-kave"><span class="nev">Hosszú kávé</span><span class="mi">a leckék, mellé egy keksz (PDF)</span><span class="pontok"></span><span class="ar" data-szamol="lista-leckek" data-egyseg="lecke">1 lecke</span></a></li>
       <li><a href="#espresso"><span class="nev">Espresso</span><span class="mi">egyperces rövid videók</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
       <li><a href="#cappuccino"><span class="nev">Cappuccino</span><span class="mi">hallásértés kis történetekkel</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
       <li><a href="#latte"><span class="nev">Latte</span><span class="mi">szókincs témánként, képekkel</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
@@ -123,7 +121,7 @@
   <!-- ===================== HOSSZÚ KÁVÉ (leckék) ===================== -->
   <section class="ful" id="ful-hosszu-kave" aria-labelledby="h-hosszu">
     <h2 id="h-hosszu">Hosszú kávé <small>a leckék</small></h2>
-    <p class="alcim">A fő leckék, sorban egymás után. Minden csésze mellé jár egy gyakorlólap is.</p>
+    <p class="alcim">A fő leckék, sorban egymás után. Minden csésze mellé jár egy keksz is: rövid, kinyomtatható PDF gyakorlólap a szavakkal és feladatokkal, ingyen, regisztráció nélkül.</p>
     <div class="kereso">
       <label for="kereso-leckek">Keresés a leckék között</label>
       <input id="kereso-leckek" type="search" data-lista="lista-leckek" placeholder="pl. köszönés, thank you, számok…" autocomplete="off">
@@ -136,7 +134,7 @@
           <span class="szam">1. csésze</span>
           <span class="cim">Köszönés és bemutatkozás<span>Hello, Thank you, I'm… és a TH hang</span></span>
           <span class="pontok"></span>
-          <a class="letoltes" href="pdf/1-csesze_Melle-egy-keksz.pdf" download>PDF letöltése</a>
+          <a class="letoltes" href="pdf/1-csesze_Melle-egy-keksz.pdf" download>Mellé egy keksz (PDF)</a>
         </div>
         <div class="video"></div>
       </li>
@@ -144,36 +142,6 @@
         <div class="sor">
           <span class="szam">2. csésze</span>
           <span class="cim">Hamarosan<span>A következő lecke</span></span>
-          <span class="pontok"></span>
-          <span class="hamarosan">készül…</span>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <!-- ===================== MELLÉ EGY KEKSZ (PDF) ===================== -->
-  <section class="ful" id="ful-melle-egy-keksz" aria-labelledby="h-keksz">
-    <h2 id="h-keksz">Mellé egy keksz <small>PDF gyakorlólapok</small></h2>
-    <p class="alcim">Minden leckéhez egy rövid, kinyomtatható lap a szavakkal és feladatokkal. Ingyenes, regisztráció nélkül letölthető.</p>
-    <div class="kereso">
-      <label for="kereso-keksz">Keresés a lapok között</label>
-      <input id="kereso-keksz" type="search" data-lista="lista-keksz" placeholder="pl. köszönés, thank you, számok…" autocomplete="off">
-      <p class="nincs-talalat" hidden>Nincs ilyen lap. Próbálj másik szót!</p>
-    </div>
-    <ol class="itallap" id="lista-keksz">
-      <!-- ÚJ LAP: másold le az alábbi <li>…</li> blokkot. A PDF a "pdf" mappába kerül. -->
-      <li class="tetel" data-szavak="hello hi thank you good morning good night my name is I'm nice to meet you th hang köszönés bemutatkozás">
-        <div class="sor">
-          <span class="szam">1. csésze</span>
-          <span class="cim">Köszönés és bemutatkozás<span>Hello, Thank you, I'm… és a TH hang</span></span>
-          <span class="pontok"></span>
-          <a class="letoltes" href="pdf/1-csesze_Melle-egy-keksz.pdf" download>PDF letöltése</a>
-        </div>
-      </li>
-      <li class="tetel hamar">
-        <div class="sor">
-          <span class="szam">2. csésze</span>
-          <span class="cim">Hamarosan<span>A következő lap</span></span>
           <span class="pontok"></span>
           <span class="hamarosan">készül…</span>
         </div>
