@@ -113,7 +113,7 @@
       <li><a href="#hosszu-kave"><span class="nev">Hosszú kávé</span><span class="mi">a leckék, mellé egy keksz (PDF)</span><span class="pontok"></span><span class="ar" data-szamol="lista-leckek" data-egyseg="lecke">1 lecke</span></a></li>
       <li><a href="#espresso"><span class="nev">Espresso</span><span class="mi">egyperces rövid videók</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
       <li><a href="#cappuccino"><span class="nev">Cappuccino</span><span class="mi">hallásértés kis történetekkel</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
-      <li><a href="#latte"><span class="nev">Latte</span><span class="mi">szókincs témánként, képekkel</span><span class="pontok"></span><span class="ar hamar">hamarosan</span></a></li>
+      <li><a href="#latte"><span class="nev">Latte</span><span class="mi">szókincs témánként, mellé egy keksz (PDF)</span><span class="pontok"></span><span class="ar" data-szamol="lista-latte" data-egyseg="rész">hamarosan</span></a></li>
     </ul>
     <p class="tipp">Tipp: nézd meg a leckét, főzz egy kávét, és mire kihűl, töltsd ki a hozzá tartozó lapot.</p>
   </section>
@@ -167,8 +167,12 @@
   <!-- ===================== LATTE (szókincs) ===================== -->
   <section class="ful" id="ful-latte" aria-labelledby="h-latte">
     <h2 id="h-latte">Latte <small>szókincs</small></h2>
-    <p class="alcim">Témánként néhány hasznos szó képekkel, kiejtéssel és mondatokkal: mondd utána, aztán egy kis kvíz.</p>
-    <div class="uresfal"><strong>Hamarosan</strong>Az első Latte itt lesz, amint megjelenik.</div>
+    <p class="alcim">Témánként 12 hasznos szó képekkel, kiejtéssel és mondatokkal: mondd utána, aztán egy kis kvíz. Minden rész mellé jár egy keksz is: kinyomtatható PDF gyakorlólap a szavakkal.</p>
+    <ol class="itallap" id="lista-latte">
+      <!-- ÚJ LATTE: a kész blokkok a projektfájlok weboldal/kesobb/Latte-blokkok.html fájljában vannak, a PDF a "pdf" mappába kerül.
+           Csak a YouTube-megjelenéskor kerüljön ide! -->
+    </ol>
+    <div class="uresfal" data-ures="lista-latte"><strong>Hamarosan</strong>Az első Latte itt lesz, amint megjelenik.</div>
   </section>
 
 </main>
@@ -193,7 +197,13 @@
 
   // Kezdőlap: a darabszámokat magától számolja (a „Hamarosan” sorok nem számítanak).
   document.querySelectorAll('[data-szamol]').forEach(function(el){
-    el.textContent=document.querySelectorAll('#'+el.dataset.szamol+' .tetel:not(.hamar)').length+' '+el.dataset.egyseg;
+    var db=document.querySelectorAll('#'+el.dataset.szamol+' .tetel:not(.hamar)').length;
+    el.textContent=db ? db+' '+el.dataset.egyseg : 'hamarosan';
+    el.classList.toggle('hamar',!db);
+  });
+  // A „Hamarosan” doboz eltűnik, amint a listában van már megjelent rész.
+  document.querySelectorAll('[data-ures]').forEach(function(el){
+    el.hidden=document.querySelectorAll('#'+el.dataset.ures+' .tetel:not(.hamar)').length>0;
   });
 
   // A data-video-ba írt YouTube-azonosítóból (vagy teljes linkből) beágyazott videó lesz.
